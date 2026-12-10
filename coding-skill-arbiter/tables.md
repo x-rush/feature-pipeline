@@ -35,6 +35,18 @@ The attribute **name** above is canonical; what each one *means* is `attributes`
 
 **One skill per node.** Attribute-driven additions (`../feature-pipeline/gears.json` `conditional`) may add one more; do not load a second "for another perspective" — that doubles context, not certainty.
 
+## Content-production tasks (route out, do not pick a coding skill)
+
+If the task is **generating or editing media** (image / video / music / portrait retouch), coding skills add no value — the work belongs to a content engine, and the cost is per generation, not per token:
+
+| Task signal | Route to | Why not here |
+|---|---|---|
+| 出图 / 精修 / 换姿势 / 扩图 | `image-forge` (+ `photo-retouch` for people-photos) | no code is written; identity and spend are the risks |
+| 生成视频 / 配音 / 字幕 | `video-forge` | ffmpeg assembly is a tool, not a gate |
+| 写歌 / BGM / 分轨 | `music-forge` | credit-based billing, not plan/code |
+
+Say it in one line on the card (`Gear: none`, `Skills: <engine>`), then stop routing: these engines have their own pre-flight (`--dry-run`) and budget gates. **Escalate to `feature-pipeline` only when the app code that *calls* the engine changes.**
+
 ## Never load proactively
 
 `ask-matt` (router), `wizard` (infra wizard), `to-tickets` / `triage` / `wayfinder` / `implement` / `implement-spec` (issue-tracker bound). If their descriptions fire, do not run their flow.

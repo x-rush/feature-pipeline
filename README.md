@@ -189,6 +189,19 @@ node <skills-dir>/feature-pipeline/scripts/preflight.mjs --pretty
 - 想把同一份技能搬到 Codex / Claude Code / opencode / aider：见 [docs/HOSTS.md](docs/HOSTS.md)——含 Codex 的两套写法（两段 profile 会话、单会话子代理分层）。
 - 私有源 + 公开镜像的双仓库方案、分支/tag/PR 回流规则、每次改动的自查清单，见 [docs/RELEASING.md](docs/RELEASING.md)。
 
+## 配套的内容生产技能
+
+本仓库只管**写代码**这条流水线。需要出图、出视频、出音乐时走同族的 forge 引擎（成本按张/按秒/按额度计，有各自的 `--dry-run` 与预算门，不属于「闸门」体系）：
+
+| 场景 | 引擎 |
+|---|---|
+| 生成/编辑图片、精修人像、扩图 | [image-forge](https://github.com/x-rush/image-forge)（+ [photo-retouch](https://github.com/x-rush/photo-retouch) 方法论） |
+| 视频生成、配音、字幕、成片 | [video-forge](https://github.com/x-rush/video-forge) |
+| 歌曲 / BGM / 分轨 | [music-forge](https://github.com/x-rush/music-forge) |
+| 三者的共享底座（传输/价格解析/采集） | [forge-core](https://github.com/x-rush/forge-core) |
+
+判断线：**任务产出是代码 → 本仓库；产出是媒体文件 → forge 引擎；由应用代码调用引擎 → 才需要进 pipeline。**
+
 ## 已知限制
 
 - **不能自动切模型**：宿主工具没有模型切换 API，`task` 子代理继承主会话模型。切模型是每次阶段切换的一次手动操作。
