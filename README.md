@@ -1,5 +1,29 @@
 # feature-pipeline
 
+**Two Agent Skills that make an AI coding agent work like a team**: a strong model decides, a cheap model executes, and every stage has a verifiable gate.
+
+| Skill | Size | When it loads |
+|---|---|---|
+| `coding-skill-arbiter` | ~90 lines | always: picks one skill bundle for the task (or none) and prints a Decision Card |
+| `feature-pipeline` | ~150 lines | only for larger changes: requirements → design → code with self-checks → independent review |
+
+All parameters live in one place: `feature-pipeline/gears.json`. This README is an overview and does not restate gear parameters, model choices or attribute definitions.
+
+Install (cross-agent Skills CLI):
+
+```bash
+npx skills add x-rush/feature-pipeline -y     # installs both skills into .agents/skills/
+```
+
+Why it exists: "thinking clearly" and "typing diffs" are different capabilities, and paying the strongest model to write boilerplate is waste, while letting the cheapest model decide is gambling on rework. Three roles need three capabilities (design / code / review), with three preconditions: the reviewer must be no weaker than the coder, the coder's rate must stay flat as context grows, and the host must expose at least two models — otherwise review is recorded as `review_degraded: true`, not silently passed.
+
+Self-check (no API keys): `node scripts/check-repo.mjs && node scripts/check-skills.mjs && node scripts/check-public-safe.mjs`.
+
+By [@xrushai](https://x.com/xrushai) · [x-rush.ai](https://x-rush.ai) · 中文文档见下方
+
+---
+# feature-pipeline
+
 给 AI 编码助手用的**两件技能**，解决同一件事：**让强模型做决策、便宜模型做执行，并且每一阶段都有可核验的闸门。**
 
 ```
@@ -8,6 +32,20 @@ feature-pipeline/        150 行  大需求才加载：需求 → 设计 → 编
 ```
 
 **参数只有一处**：`feature-pipeline/gears.json`。本文件是概览，不复述档位参数、模型选择与属性定义；要改参数只改那个 JSON。
+
+## Install (Agent Skills channel)
+
+```bash
+npx skills add x-rush/feature-pipeline -y        # installs into .agents/skills/ for Claude Code, Codex, Cursor, Copilot, Gemini CLI, Cline, …
+```
+
+Verify the CLI is installed and find the entry points before spending anything:
+
+```bash
+node .agents/skills/feature-pipeline/scripts/verify.mjs   # offline, no API keys
+node .agents/skills/feature-pipeline/scripts/verify.mjs    # zero-cost credential probe
+```
+
 
 ## 设计出发点
 
